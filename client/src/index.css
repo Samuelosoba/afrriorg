@@ -634,3 +634,74 @@ main > section:not(.hero-section), main > footer { min-height:0; padding-block:3
 .admin-article-fields { margin:20px 0; }
 .admin-article-fields h4 { margin:16px 0; font-weight:700; }
 @media(max-width:767px) { .programme-article { grid-template-columns:1fr; gap:20px; }.programme-gallery .photo-collage-grid img { height:150px; } }
+
+/* ===== Hero: full-colour photography under a deep green wash ===== */
+:root { --hero-ink: #06190f; --gold: #f6c544; --green-bright: #4fd18b; }
+.hero-section, main > .hero-section { background: var(--hero-ink); overflow: hidden; isolation: isolate; }
+.hero-backdrop {
+  inset: var(--nav-height) 0 0;
+  opacity: 1;
+  filter: saturate(1.15) contrast(1.05);
+  mask-image: none;
+  gap: 3px;
+  background: var(--hero-ink);
+}
+.hero-backdrop img { animation: hero-pan 24s ease-in-out infinite alternate; transform-origin: center; }
+.hero-backdrop img:nth-child(1) { object-position: 50% 40%; }
+.hero-backdrop img:nth-child(2) { animation-delay: -8s; }
+.hero-backdrop img:nth-child(3) { animation-delay: -16s; object-position: 40% 50%; }
+.hero-backdrop::after {
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 52%, rgb(6 25 15 / .15), transparent 70%),
+    linear-gradient(90deg, rgb(6 25 15 / .94) 0%, rgb(6 25 15 / .82) 34%, rgb(6 25 15 / .45) 62%, rgb(6 25 15 / .6) 100%),
+    linear-gradient(to bottom, rgb(6 25 15 / .35), transparent 25%, transparent 75%, rgb(6 25 15 / .7));
+}
+@keyframes hero-pan { from { transform: scale(1.04); } to { transform: scale(1.14) translateY(-1.5%); } }
+
+.hero-eyebrow { color: var(--green-bright); }
+.hero-eyebrow > span { background: var(--green-bright); }
+.hero-copy h1 { color: #fff; text-shadow: 0 2px 24px rgb(0 0 0 / .35); }
+.hero-copy h1 > span:first-child { color: var(--gold); }
+.hero-description { color: rgb(255 255 255 / .84); font-size: 16px; }
+.hero-section .button-primary { box-shadow: 0 10px 30px -8px rgb(0 135 81 / .8); }
+.hero-section .button-primary:hover { background: #00a060; border-color: #00a060; }
+.hero-section .button-outline { color: #fff; border-color: rgb(255 255 255 / .7); background: rgb(255 255 255 / .06); backdrop-filter: blur(6px); }
+.hero-section .button-outline:hover { background: #fff; border-color: #fff; color: var(--green-hover); }
+.hero-note-line { background: var(--gold); }
+.hero-note p { color: #fff; }
+.hero-note div > span { color: rgb(255 255 255 / .7); }
+
+.hero-visual { position: relative; }
+.hero-visual > img {
+  filter: drop-shadow(0 28px 50px rgb(0 0 0 / .55)) drop-shadow(0 0 32px rgb(79 209 139 / .35));
+  animation: hero-float 7s ease-in-out infinite;
+}
+.hero-visual > p { color: rgb(255 255 255 / .72); letter-spacing: .12em; text-transform: uppercase; font-size: 10px; }
+.hero-dot-first { background: var(--gold); }
+.hero-dot-second { background: var(--green-bright); box-shadow: 0 0 0 6px rgb(79 209 139 / .2); }
+@keyframes hero-float { 50% { transform: translateY(-10px); } }
+
+@media (max-width: 767px) {
+  .hero-backdrop { grid-template-columns: 1fr; }
+  .hero-backdrop img:not(:first-child) { display: none; }
+  .hero-backdrop::after { background: linear-gradient(to bottom, rgb(6 25 15 / .7), rgb(6 25 15 / .82) 45%, rgb(6 25 15 / .94)); }
+}
+
+/* ===== Global polish ===== */
+.site-header { box-shadow: 0 1px 0 rgb(0 0 0 / .02), 0 8px 24px -16px rgb(16 50 30 / .25); }
+.desktop-nav > a, .nav-programs > a { position: relative; padding-block: 6px; transition: color .2s; }
+.desktop-nav > a::after, .nav-programs > a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+  background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+.desktop-nav > a:hover, .nav-programs > a:hover { color: var(--green); }
+.desktop-nav > a:is(:hover, .active)::after, .nav-programs > a:is(:hover, .active)::after { transform: scaleX(1); }
+.program-menu { animation: menu-in .18s ease-out; }
+@keyframes menu-in { from { opacity: 0; transform: translate(-50%, -6px); } }
+.button-primary, .button-outline { transition: background .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s; }
+.button-primary:hover { box-shadow: 0 12px 28px -10px rgb(0 107 64 / .7); }
+.editorial-card, .resource-card, .programme-category-card { transition: transform .2s, box-shadow .2s, border-color .2s; }
+.programme-category-card:hover, .resource-card:hover { border-color: #b9d6c4; box-shadow: 0 16px 30px -18px rgb(0 56 32 / .35); }
+.content-page > .page-intro { background: linear-gradient(135deg, var(--green-soft), var(--background) 60%); }
+.site-header { background: rgb(255 255 255 / .98); }
+.hero-dot { display: none; }

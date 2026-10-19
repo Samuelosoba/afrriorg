@@ -8,9 +8,9 @@ export default function Hero() {
   return (
     <section id="home" data-navbar="light" className="hero-section">
       <div className="hero-backdrop" aria-hidden="true">
+        <img src={MentorshipImage} alt="" fetchPriority="high" />
         <img src={EducationImage} alt="" />
         <img src={CommunityImage} alt="" />
-        <img src={MentorshipImage} alt="" />
       </div>
       <div className="hero-layout">
         <div className="hero-copy">
@@ -48,7 +48,6 @@ export default function Hero() {
           <img
             src={HeroImage}
             alt="Community education and empowerment across Africa"
-            fetchPriority="high"
             width="640"
             height="640"
           />
