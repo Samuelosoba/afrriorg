@@ -28,11 +28,11 @@ export default function AssetField({ label, value, onChange, pdf = false }) {
           type="text"
           value={value || ""}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="https://�"
+          placeholder={"https://…"}
         />
       </label>
       <label>
-        {busy ? "Uploading�" : pdf ? "Upload PDF" : "Upload image"}
+        {busy ? "Uploading…" : pdf ? "Upload PDF" : "Upload image"}
         <input
           type="file"
           accept={pdf ? "application/pdf" : "image/jpeg,image/png,image/webp"}

@@ -202,7 +202,7 @@ export default function ProgrammeEditor({ category, onSaved, onCancel }) {
         </button>
         <div className="resource-actions">
           <button className="button-primary" disabled={busy}>
-            {busy ? "Saving�" : "Save category"}
+            {busy ? "Saving…" : "Save category"}
           </button>
           <button type="button" className="button-outline" onClick={onCancel}>
             Cancel

@@ -4,6 +4,17 @@ import { Heart, ArrowUpRight } from "lucide-react";
 import PageShell from "../components/PageShell";
 import { submitJson } from "../utils/forms";
 
+// Written as Unicode escapes so an editor saving with the wrong encoding cannot
+// corrupt them (the previous separator here had become U+FFFD, shown as a "?" box).
+const currencySymbols = {
+  NGN: "₦", // ₦
+  USD: "$",
+  GHS: "GH₵", // GH₵
+  ZAR: "R",
+  KES: "KSh",
+  XOF: "CFA",
+};
+
 function PaymentStatus({ reference }) {
   const [result, setResult] = useState(null),
     [attempt, setAttempt] = useState(0);
@@ -215,7 +226,12 @@ export default function DonatePage() {
                 >
                   {options.map((option) => (
                     <option key={option.code} value={option.code}>
-                      {option.code} � {option.label}
+                      {option.code +
+                        (currencySymbols[option.code]
+                          ? " (" + currencySymbols[option.code] + ")"
+                          : "") +
+                        " — " +
+                        option.label}
                     </option>
                   ))}
                 </select>

@@ -141,7 +141,7 @@ export default function EnquiryForm({ kind = "contact" }) {
           documents.
         </p>
         <button className="button-primary" disabled={busy} type="submit">
-          {busy ? "Sending�" : "Send enquiry"} <Send size={16} />
+          {busy ? "Sending…" : "Send enquiry"} <Send size={16} />
         </button>
       </fieldset>
       {status && (
