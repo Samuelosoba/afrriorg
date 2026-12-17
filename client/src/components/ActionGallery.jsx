@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 import GalleryOne from "../assets/hero.png";
@@ -102,7 +102,7 @@ export default function ActionGallery() {
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--ink)]/80 via-[var(--ink)]/20 to-transparent" />
 
               <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--green)]">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--green)]">
                   {item.category}
                 </p>
 

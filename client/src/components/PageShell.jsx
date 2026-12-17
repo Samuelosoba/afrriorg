@@ -16,7 +16,7 @@ export default function PageShell({
       <Navbar />
       <main className="content-page">
         <div className="page-intro">
-          <div className="page-intro-backdrop" aria-hidden="true"><img src={education} alt="" /><img src={community} alt="" /></div>
+          <div className="page-intro-backdrop" aria-hidden="true"><img src={education} alt="" loading="lazy" /><img src={community} alt="" loading="lazy" /></div>
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
             {crumbs.map((c) => (

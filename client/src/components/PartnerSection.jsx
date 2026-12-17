@@ -1,12 +1,9 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-import PartnerOne from "../assets/logoNav.png";
+import PartnerOne from "../assets/logoNav.webp";
 import PartnerTwo from "../assets/partner2.webp";
 import PartnerThree from "../assets/partner3.webp";
-import PartnerFour from "../assets/logoNav.png";
-import PartnerFive from "../assets/partner3.webp";
-import PartnerSix from "../assets/partner2.webp";
 
 const partners = [
   {
@@ -21,18 +18,6 @@ const partners = [
     name: "Partner Three",
     logo: PartnerThree,
   },
-  {
-    name: "Partner Four",
-    logo: PartnerFour,
-  },
-  {
-    name: "Partner Five",
-    logo: PartnerFive,
-  },
-  {
-    name: "Partner Six",
-    logo: PartnerSix,
-  },
 ];
 
 export default function PartnersSection() {
@@ -43,46 +28,13 @@ export default function PartnersSection() {
         relative
         overflow-hidden
         bg-white
-        py-10
+        py-12
 
-        sm:py-12
+        sm:py-14
 
-        lg:flex
-        lg:min-h-[360px]
-        lg:items-center
-        lg:py-16
+        lg:py-20
       "
     >
-      {/* ================= BACKGROUND ================= */}
-
-      <div className="pointer-events-none absolute inset-0">
-        <div
-          className="
-            absolute
-            -left-32
-            top-0
-            h-72
-            w-72
-            rounded-full
-            bg-[var(--green-soft)]/10
-            blur-3xl
-          "
-        />
-
-        <div
-          className="
-            absolute
-            -right-32
-            bottom-0
-            h-80
-            w-80
-            rounded-full
-            bg-[var(--green-soft)]/5
-            blur-3xl
-          "
-        />
-      </div>
-
       {/* ================= MAIN ================= */}
 
       <div
@@ -132,17 +84,15 @@ export default function PartnersSection() {
             }}
           >
             <div className="flex items-center gap-3">
-              <span className="h-[2px] w-8 bg-[var(--green-soft)]" />
+              <span className="h-[2px] w-8 bg-[var(--accent)]" />
 
               <span
                 className="
-                  text-[10px]
+                  text-xs
                   font-bold
                   uppercase
                   tracking-[0.2em]
                   text-[var(--green)]
-
-                  sm:text-xs
                 "
               >
                 Our partners
@@ -161,8 +111,6 @@ export default function PartnersSection() {
 
                 sm:text-[38px]
                 md:text-[42px]
-                lg:text-[46px]
-                xl:text-[50px]
               "
             >
               Better together.
@@ -196,16 +144,15 @@ export default function PartnersSection() {
               bg-[var(--green-soft)]
               px-5
               py-3
-              text-xs
+              text-sm
               font-bold
               text-[var(--ink)]
               transition-all
               duration-300
 
-              hover:-tranneutral-y-1
-              hover:bg-[var(--green-hover)]
-
-              sm:text-sm
+              hover:-translate-y-1
+              hover:bg-[var(--green)]
+              hover:text-white
             "
           >
             Become a partner
@@ -217,7 +164,7 @@ export default function PartnersSection() {
                 items-center
                 justify-center
                 rounded-full
-                bg-[var(--green-soft)]
+                bg-white
                 text-[var(--ink)]
                 transition-transform
                 duration-300
@@ -230,123 +177,29 @@ export default function PartnersSection() {
           </motion.a>
         </div>
 
-        {/* ================= MARQUEE ================= */}
+        {/* ================= LOGOS ================= */}
 
-        <div
+        <ul
           className="
-            relative
             mt-10
-            w-full
-            overflow-hidden
+            flex
+            flex-wrap
+            items-center
+            justify-center
+            gap-6
 
             sm:mt-12
-            lg:mt-10
+            sm:gap-10
+
+            md:justify-start
           "
         >
-          {/* LEFT FADE */}
-
-          <div
-            className="
-              pointer-events-none
-              absolute
-              bottom-0
-              left-0
-              top-0
-              z-20
-              w-12
-              bg-gradient-to-r
-              from-white
-              via-white/80
-              to-transparent
-
-              sm:w-20
-            "
-          />
-
-          {/* RIGHT FADE */}
-
-          <div
-            className="
-              pointer-events-none
-              absolute
-              bottom-0
-              right-0
-              top-0
-              z-20
-              w-12
-              bg-gradient-to-l
-              from-white
-              via-white/80
-              to-transparent
-
-              sm:w-20
-            "
-          />
-
-          {/* MOVING TRACK */}
-
-          <motion.div
-            className="
-              flex
-              w-max
-              will-change-transform
-            "
-            animate={{
-              x: ["0%", "-50%"],
-            }}
-            transition={{
-              duration: 15,
-              repeat: Infinity,
-              repeatType: "loop",
-              ease: "linear",
-            }}
-          >
-            {/* ================= FIRST GROUP ================= */}
-
-            <div
-              className="
-                flex
-                shrink-0
-                items-center
-                gap-6
-                pr-6
-
-                sm:gap-8
-                sm:pr-8
-
-                lg:gap-10
-                lg:pr-10
-              "
-            >
-              {partners.map((partner) => (
-                <PartnerLogo key={`first-${partner.name}`} partner={partner} />
-              ))}
-            </div>
-
-            {/* ================= SECOND GROUP ================= */}
-
-            <div
-              aria-hidden="true"
-              className="
-                flex
-                shrink-0
-                items-center
-                gap-6
-                pr-6
-
-                sm:gap-8
-                sm:pr-8
-
-                lg:gap-10
-                lg:pr-10
-              "
-            >
-              {partners.map((partner) => (
-                <PartnerLogo key={`second-${partner.name}`} partner={partner} />
-              ))}
-            </div>
-          </motion.div>
-        </div>
+          {partners.map((partner) => (
+            <li key={partner.name}>
+              <PartnerLogo partner={partner} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -362,59 +215,41 @@ function PartnerLogo({ partner }) {
       className="
         group
         flex
-        shrink-0
-        flex-col
+        h-[96px]
+        w-[96px]
         items-center
+        justify-center
+        overflow-hidden
+        rounded-full
+        border
+        border-[var(--line)]
+        bg-[var(--background)]
+        p-3
+        transition-shadow
+        duration-300
+
+        hover:shadow-[0_16px_45px_rgba(0,40,20,0.12)]
+
+        sm:h-[120px]
+        sm:w-[120px]
+
+        lg:h-[132px]
+        lg:w-[132px]
       "
     >
-      <div
+      <img
+        src={partner.logo}
+        alt={partner.name}
+        loading="lazy"
+        draggable="false"
         className="
-          relative
-          flex
-          h-[92px]
-          w-[92px]
-          items-center
-          justify-center
-          overflow-hidden
+          h-full
+          w-full
+          select-none
           rounded-full
-          bg-[var(--background)]
-          p-3
-          shadow-[0_10px_35px_rgba(0,40,20,0.08)]
-          transition-all
-          duration-300
-
-          group-hover:-tranneutral-y-1
-          group-hover:shadow-[0_16px_45px_rgba(0,40,20,0.14)]
-
-          sm:h-[110px]
-          sm:w-[110px]
-
-          md:h-[120px]
-          md:w-[120px]
-
-          lg:h-[128px]
-          lg:w-[128px]
+          object-cover
         "
-      >
-        <img
-          src={partner.logo}
-          alt={partner.name}
-          draggable="false"
-          className="
-            h-full
-            w-full
-            select-none
-            rounded-full
-            object-cover
-            opacity-80
-            transition-all
-            duration-300
-
-            group-hover:scale-105
-            group-hover:opacity-100
-          "
-        />
-      </div>
+      />
     </div>
   );
 }

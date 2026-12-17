@@ -32,7 +32,7 @@ export default function ContactPage() {
             <MapPin />
             <div>
               <h3>Community Resource Centre</h3>
-              <p>Ilora, Nigeria</p>
+              <p>Ilora, Oyo State, Nigeria</p>
               <p>
                 Please arrange your visit with the team first. We will confirm
                 directions and the available activities.

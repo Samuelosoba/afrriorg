@@ -165,7 +165,7 @@ export default function DonatePage() {
     <PageShell
       title="Give opportunity a place to grow."
       eyebrow="Donate"
-      intro="Support education, practical skills and community-led opportunities through a one-time donation."
+      intro="Support education, practical skills and community-led opportunities in rural Nigeria through a one-time donation."
     >
       <div className="engagement-layout">
         <div className="engagement-copy">

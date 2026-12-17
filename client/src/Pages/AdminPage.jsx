@@ -1,4 +1,4 @@
-import logo from "../assets/afrilogo.png";
+import logo from "../assets/afrilogo.webp";
 import { Layers, BookOpen, Wallet, Inbox } from "lucide-react";
 const tabIcons = { programmes: Layers, articles: BookOpen, revenue: Wallet, enquiries: Inbox };
 import StoriesPanel from "../components/admin/StoriesPanel";

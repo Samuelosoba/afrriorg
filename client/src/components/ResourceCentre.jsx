@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
 import ResourceImage from "../assets/hero.png";
@@ -162,7 +162,7 @@ export default function ResourceCentre() {
                         {item.year}
                       </span>
 
-                      <span className="w-fit rounded-full bg-[#eaf6ef] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--ink)]">
+                      <span className="w-fit rounded-full bg-[#eaf6ef] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-[var(--ink)]">
                         Our journey
                       </span>
                     </div>

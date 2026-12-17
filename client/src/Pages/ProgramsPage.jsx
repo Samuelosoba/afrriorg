@@ -6,7 +6,7 @@ export default function ProgramsPage() {
     <PageShell
       title="Our programmes"
       eyebrow="What we do"
-      intro="Five connected areas of work. One commitment to stronger communities."
+      intro="Five connected areas of work in Oyo State, Nigeria. One commitment to stronger communities."
     >
       <ProgramsPreview />
     </PageShell>

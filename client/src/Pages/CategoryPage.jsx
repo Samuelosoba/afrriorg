@@ -30,7 +30,8 @@ export default function CategoryPage() {
         <img
           className="feature-photo"
           src={category.image}
-          alt={category.title + " community activity"}
+          alt={category.title + " activity with Africa-RII in Ilora, Nigeria"}
+          fetchPriority="high"
         />
       </section>
       <section className="page-section">

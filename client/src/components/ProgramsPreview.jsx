@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   ArrowUpRight,
   BookOpen,
@@ -132,7 +132,7 @@ export default function ProgramsPreview() {
 
             <span
               className="
-                text-[10px]
+                text-xs
                 font-bold
                 uppercase
                 tracking-[0.2em]
@@ -312,7 +312,7 @@ export default function ProgramsPreview() {
                       rounded-full
                       px-3
                       py-1.5
-                      text-[9px]
+                      text-xs
                       font-bold
                       tracking-[0.15em]
 
@@ -437,7 +437,7 @@ export default function ProgramsPreview() {
                           rounded-full
                           px-3.5
                           py-2
-                          text-[11px]
+                          text-xs
                           font-bold
 
                           sm:text-xs
@@ -490,7 +490,7 @@ export default function ProgramsPreview() {
                         inline-flex
                         items-center
                         gap-2
-                        text-[10px]
+                        text-xs
                         font-bold
                         uppercase
                         tracking-[0.13em]
@@ -644,7 +644,7 @@ export default function ProgramsPreview() {
 
                 <span
                   className="
-                    text-[8px]
+                    text-xs
                     font-bold
                     uppercase
                     tracking-[0.18em]
@@ -686,7 +686,7 @@ export default function ProgramsPreview() {
                 <div>
                   <p
                     className="
-                      text-[10px]
+                      text-xs
                       font-bold
                       uppercase
                       tracking-[0.14em]
@@ -698,7 +698,7 @@ export default function ProgramsPreview() {
                   <p
                     className="
                       mt-1
-                      text-[8px]
+                      text-xs
                       font-semibold
                       uppercase
                       tracking-[0.13em]

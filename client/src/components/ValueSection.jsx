@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Handshake, Users, Sparkles } from "lucide-react";
 
 const values = [
@@ -128,7 +128,7 @@ export default function ValuesSection() {
 
             <span
               className="
-                text-[10px]
+                text-xs
                 font-bold
                 uppercase
                 tracking-[0.2em]

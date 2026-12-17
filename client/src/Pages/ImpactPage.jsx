@@ -33,7 +33,8 @@ export default function ImpactPage() {
         <img
           className="feature-photo"
           src={categories[0]?.image || impactImage}
-          alt="Africa-RII education activity"
+          alt="Africa-RII education activity in Ilora, Oyo State"
+          fetchPriority="high"
         />
       </section>
       <section className="page-section">

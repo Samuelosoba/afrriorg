@@ -4,7 +4,7 @@ import skills from "../assets/skills.webp";
 import health from "../assets/health.webp";
 import sisters from "../assets/sisters.webp";
 import computers from "../assets/computer2.webp";
-import learning from "../assets/computer.jpg";
+import learning from "../assets/computer.webp";
 
 export const categories = [
   { slug: "education", title: "Education", image: education,

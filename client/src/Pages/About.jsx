@@ -8,7 +8,7 @@ import { ArrowUpRight, Users, BookOpen, HeartHandshake } from "lucide-react";
 import PageShell from "../components/PageShell";
 import Cta from "../components/Cta";
 import { aboutParagraphs, team } from "../data/content";
-import aboutImage from "../assets/about.png";
+import aboutImage from "../assets/about.webp";
 
 const portraits = {
   "Oladapo O Ajayi": dapo,
@@ -36,7 +36,7 @@ export default function AboutPage() {
         <img
           className="feature-photo"
           src={aboutImage}
-          alt="Africa-RII community collage"
+          alt="Collage of Africa-RII classrooms, students and community programmes in Nigeria"
         />
       </section>
       <section className="page-section editorial-grid">

@@ -49,7 +49,8 @@ export default function ProgramPage() {
         <img
           className="feature-photo"
           src={program.image || category.image}
-          alt={program.title + " - community photograph"}
+          alt={program.title + " - Africa-RII community photograph, Ilora, Nigeria"}
+          fetchPriority="high"
         />
       </section>
       <ProgrammeArticle key={program.slug} program={program} />

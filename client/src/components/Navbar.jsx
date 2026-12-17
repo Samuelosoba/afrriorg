@@ -2,7 +2,7 @@ import { useProgrammes } from "../utils/useProgrammes";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
-import logo from "../assets/afrilogo.png";
+import logo from "../assets/afrilogo.webp";
 
 const navLinks = [
   { label: "About", href: "/about" },

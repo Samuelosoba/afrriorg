@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useProgrammes } from "../utils/useProgrammes";
+import { applySeo, getSeo } from "../seo";
 
 export default function RouteEffects() {
   const { pathname, hash } = useLocation();
+  const { categories, stories } = useProgrammes();
   useEffect(() => {
     document.documentElement.classList.toggle("inner-route", pathname !== "/");
-    document.title =
-      (document.querySelector("h1")?.textContent ||
-        "Community-led opportunity") + " | Africa-RII";
     const frame = requestAnimationFrame(() => {
       if (hash)
         document
@@ -17,5 +17,9 @@ export default function RouteEffects() {
     });
     return () => cancelAnimationFrame(frame);
   }, [pathname, hash]);
+  // Title, description, canonical, social and structured-data tags.
+  useEffect(() => {
+    applySeo(getSeo(pathname, { categories, stories }));
+  }, [pathname, categories, stories]);
   return null;
 }

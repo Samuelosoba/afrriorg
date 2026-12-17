@@ -1,18 +1,21 @@
-import logo from "../assets/afrilogo.png";
+import logo from "../assets/afrilogo.webp";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 
 const footerLinks = {
   organization: [
     { label: "About us", href: "/about" },
-    { label: "Our team", href: "/team" },
+    { label: "Our team", href: "/about#team" },
     { label: "Our impact", href: "/impact" },
     { label: "Stories", href: "/stories" },
   ],
 
   programs: [
     { label: "Education", href: "/programs/education" },
-    { label: "Skills Acquisition", href: "/programs/skills-acquisition" },
+    {
+      label: "Skills Acquisition",
+      href: "/programs/community-resource-centre/skills-acquisition",
+    },
     {
       label: "Community Resource Centre",
       href: "/programs/community-resource-centre",
@@ -263,7 +266,7 @@ export default function Footer() {
                 <div>
                   <p
                     className="
-                      text-[9px]
+                      text-xs
                       font-bold
                       uppercase
                       tracking-[0.18em]
@@ -396,7 +399,7 @@ export default function Footer() {
             flex-col
             gap-3
             pt-5
-            text-[10px]
+            text-xs
             text-[var(--muted)]
 
             sm:flex-row
@@ -406,7 +409,10 @@ export default function Footer() {
             lg:pt-4
           "
         >
-          <p>© {currentYear} Africa-Rural Interventions Initiative.</p>
+          {/* The year can differ between the prerendered HTML and the visitor's clock. */}
+          <p suppressHydrationWarning>
+            © {currentYear} Africa-Rural Interventions Initiative.
+          </p>
 
           <div className="flex gap-5">
             <a
@@ -439,13 +445,13 @@ function FooterTitle({ children }) {
   return (
     <p
       className="
-        text-[9px]
+        text-xs
         font-bold
         uppercase
         tracking-[0.17em]
         text-[var(--green)]
 
-        sm:text-[10px]
+        sm:text-xs
       "
     >
       {children}

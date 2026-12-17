@@ -1,23 +1,20 @@
-import reportStories from "../data/reportStories.json";
 import { useCallback, useEffect, useState } from "react";
-import {
-  categories as initialCategories,
-  summerStories as initialStories,
-} from "../data/content";
+import { defaultContent } from "../data/defaultContent";
 import { ProgrammeContext } from "./programmeContext";
 async function getContent(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error("Content unavailable");
   return response.json();
 }
-export default function ProgrammeProvider({ children }) {
-  const [categories, setCategories] = useState(initialCategories),
-    [stories, setStories] = useState([
-      ...reportStories,
-      ...initialStories.filter(
-        (story) => !reportStories.some((report) => report.year === story.year),
-      ),
-    ]);
+// initialData is the content a prerendered page was built with, so hydration
+// starts from exactly what the static HTML shows.
+export default function ProgrammeProvider({ children, initialData }) {
+  const [categories, setCategories] = useState(
+      initialData?.categories || defaultContent.categories,
+    ),
+    [stories, setStories] = useState(
+      initialData?.stories || defaultContent.stories,
+    );
   const refresh = useCallback(
     () =>
       Promise.allSettled([

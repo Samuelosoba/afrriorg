@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowUpRight, HeartHandshake, HandHeart, Users } from "lucide-react";
 
 const actions = [
@@ -153,7 +153,7 @@ export default function GetInvolved() {
 
               <span
                 className="
-                  text-[10px]
+                  text-xs
                   font-bold
                   uppercase
                   tracking-[0.2em]
@@ -395,12 +395,12 @@ export default function GetInvolved() {
                     <p
                       className={`
                         mt-5
-                        text-[9px]
+                        text-xs
                         font-bold
                         uppercase
                         tracking-[0.18em]
 
-                        sm:text-[10px]
+                        sm:text-xs
 
                         ${
                           action.featured
@@ -435,7 +435,7 @@ export default function GetInvolved() {
                       className={`
                         mt-2
                         max-w-xs
-                        text-[11px]
+                        text-xs
                         leading-5
 
                         sm:text-xs
@@ -467,7 +467,7 @@ export default function GetInvolved() {
                   >
                     <span
                       className={`
-                        text-[11px]
+                        text-xs
                         font-bold
 
                         sm:text-xs
@@ -545,7 +545,7 @@ export default function GetInvolved() {
         >
           <span
             className="
-              text-[10px]
+              text-xs
               font-semibold
               text-[var(--ink)]/50
 
@@ -562,7 +562,7 @@ export default function GetInvolved() {
               inline-flex
               items-center
               gap-2
-              text-[11px]
+              text-xs
               font-bold
               text-[var(--ink)]
 

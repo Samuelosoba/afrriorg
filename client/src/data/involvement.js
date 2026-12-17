@@ -12,7 +12,7 @@ export const involvement = {
     title: "Share your time and skills",
     eyebrow: "Volunteer",
     intro:
-      "Contribute your knowledge, energy and experience to community-led work.",
+      "Contribute your knowledge, energy and experience to community-led work in Ilora, Oyo State, Nigeria.",
     heading: "Tell us how you would like to help",
     text: "Introduce yourself, share your skills and let us know your availability. The team can discuss current opportunities and the next steps with you.",
     subject: "Volunteering enquiry",
@@ -21,7 +21,7 @@ export const involvement = {
     title: "Build opportunity together",
     eyebrow: "Partner with us",
     intro:
-      "Work with Africa-RII on education, empowerment and community development.",
+      "Work with Africa-RII on education, empowerment and community development in Nigeria.",
     heading: "Explore a partnership",
     text: "Tell us about your organisation, the communities or programme areas you are interested in and the support you can offer.",
     subject: "Partnership enquiry",

@@ -12,9 +12,10 @@ if (!response.ok || !response.headers.get('content-type')?.includes('application
 }
 const path = new URL('../vercel.json', import.meta.url);
 const config = JSON.parse(await readFile(path, 'utf8'));
+// Only the /api proxy changes; the page rewrites (app shell, real 404s) are kept.
 config.rewrites = [
   { source: '/api/:path*', destination: origin.origin + '/api/:path*' },
-  { source: '/((?!api/).*)', destination: '/index.html' },
+  ...(config.rewrites || []).filter((rewrite) => rewrite.source !== '/api/:path*'),
 ];
 await writeFile(path, JSON.stringify(config, null, 2) + '\n');
 console.log('Backend checked and Vercel proxy configured. Commit the configuration and redeploy the frontend.');

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 
-import Impact1 from "../assets/computer.jpg";
+import Impact1 from "../assets/computer.webp";
 import Impact2 from "../assets/sisters.webp";
 import Impact3 from "../assets/skills.webp";
 import Impact4 from "../assets/health.webp";
@@ -117,11 +117,11 @@ export default function ImpactStats() {
   return (
     <section
       id="impact"
-      data-navbar="light"
+      data-navbar="dark"
       className="
         relative
         overflow-hidden
-        bg-[var(--surface)]
+        bg-[var(--ink)]
         py-12
 
         sm:py-14
@@ -145,7 +145,7 @@ export default function ImpactStats() {
             h-72
             w-72
             rounded-full
-            bg-[var(--green-soft)]/10
+            bg-[var(--green)]/15
             blur-3xl
           "
         />
@@ -158,7 +158,7 @@ export default function ImpactStats() {
             h-80
             w-80
             rounded-full
-            bg-[var(--green-soft)]/5
+            bg-[var(--accent)]/5
             blur-3xl
           "
         />
@@ -218,15 +218,15 @@ export default function ImpactStats() {
           {/* Eyebrow */}
 
           <div className="flex items-center gap-3">
-            <span className="h-[2px] w-8 bg-[var(--green-soft)]" />
+            <span className="h-[2px] w-8 bg-[var(--accent)]" />
 
             <span
               className="
-                text-[10px]
+                text-xs
                 font-bold
                 uppercase
                 tracking-[0.2em]
-                text-[var(--green)]
+                text-[var(--accent)]
 
                 sm:text-xs
               "
@@ -245,7 +245,7 @@ export default function ImpactStats() {
               font-bold
               leading-[1.02]
               tracking-[-0.045em]
-              text-[var(--ink)]
+              text-white
 
               sm:text-[38px]
 
@@ -255,7 +255,7 @@ export default function ImpactStats() {
             "
           >
             13 Years Of{" "}
-            <span className="text-[var(--green)]">Sustained Impact</span>
+            <span className="text-[var(--green-bright)]">Sustained Impact</span>
           </h2>
 
           {/* Description */}
@@ -264,9 +264,9 @@ export default function ImpactStats() {
             className="
               mt-3
               max-w-md
-              text-[12px]
+              text-sm
               leading-5
-              text-[var(--muted)]
+              text-[var(--ink-muted)]
 
               sm:text-sm
               sm:leading-6
@@ -322,7 +322,7 @@ export default function ImpactStats() {
                     font-bold
                     leading-none
                     tracking-[-0.055em]
-                    text-[var(--ink)]
+                    text-white
 
                     sm:text-[34px]
 
@@ -337,13 +337,13 @@ export default function ImpactStats() {
                 <div
                   className="
                     mt-2
-                    text-[10px]
+                    text-xs
                     font-bold
                     uppercase
                     tracking-[0.12em]
-                    text-[var(--green)]
+                    text-[var(--green-bright)]
 
-                    sm:text-[11px]
+                    sm:text-xs
                   "
                 >
                   {stat.label}
@@ -354,7 +354,7 @@ export default function ImpactStats() {
                     mt-3
                     h-[2px]
                     w-6
-                    bg-[var(--green-soft)]
+                    bg-[var(--accent)]
 
                     lg:transition-[width]
                     lg:duration-200
@@ -493,13 +493,13 @@ export default function ImpactStats() {
               >
                 <p
                   className="
-                    text-[9px]
+                    text-xs
                     font-bold
                     uppercase
                     tracking-[0.18em]
-                    text-[var(--green)]
+                    text-[var(--accent)]
 
-                    sm:text-[10px]
+                    sm:text-xs
                   "
                 >
                   Community impact
@@ -526,9 +526,9 @@ export default function ImpactStats() {
                   className="
                     mt-1.5
                     max-w-md
-                    text-[11px]
+                    text-xs
                     leading-5
-                    text-white/60
+                    text-white/80
 
                     sm:text-xs
 
@@ -566,7 +566,7 @@ export default function ImpactStats() {
 
                       ${
                         currentSlide === index
-                          ? "w-6 bg-[var(--green-soft)]"
+                          ? "w-6 bg-[var(--accent)]"
                           : "w-1.5 bg-white/40"
                       }
 

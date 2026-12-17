@@ -1,8 +1,8 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowUpRight, Quote } from "lucide-react";
 
-import AboutImage from "../assets/about.png";
-import HeroImage from "../assets/hero-transparent.png";
+import AboutImage from "../assets/about.webp";
+import HeroImage from "../assets/hero-transparent.webp";
 
 export default function AboutPreview() {
   return (
@@ -208,7 +208,7 @@ export default function AboutPreview() {
               >
                 <p
                   className="
-                    text-[9px]
+                    text-xs
                     font-bold
                     uppercase
                     tracking-[0.18em]
@@ -300,7 +300,7 @@ export default function AboutPreview() {
             <span
               className="
                 whitespace-nowrap
-                text-[10px]
+                text-xs
                 font-bold
                 uppercase
                 tracking-[0.2em]
@@ -500,7 +500,7 @@ export default function AboutPreview() {
                 <div className="text-left">
                   <p
                     className="
-                      text-[10px]
+                      text-xs
                       font-bold
                       uppercase
                       tracking-[0.14em]

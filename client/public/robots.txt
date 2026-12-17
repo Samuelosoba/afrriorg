@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+# Pages load their programme, story and report content from these endpoints,
+# so crawlers must be able to fetch them; everything else under /api is private.
+Allow: /api/programmes
+Allow: /api/stories
+Allow: /api/reports/
+Disallow: /api/
+
+Sitemap: https://www.africarii.org/sitemap.xml

@@ -1,8 +1,10 @@
 import { useProgrammes } from "./utils/useProgrammes";
 import ProgrammeProvider from "./context/ProgrammeProvider";
 import { lazy, Suspense } from "react";
+import { LazyMotion } from "framer-motion";
+const motionFeatures = () => import("./motionFeatures").then((m) => m.default);
 const AdminPage = lazy(() => import("./Pages/AdminPage"));
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Home from "./Pages/Home";
 import ProgramsPage from "./Pages/ProgramsPage";
 import CategoryPage from "./Pages/CategoryPage";
@@ -89,12 +91,14 @@ function AppRoutes() {
   );
 }
 
-export default function App() {
+// The router is supplied by the entry point: BrowserRouter in the browser
+// (main.jsx), StaticRouter when prerendering (entry-server.jsx).
+export default function App({ initialData }) {
   return (
-    <ProgrammeProvider>
-      <BrowserRouter>
+    <ProgrammeProvider initialData={initialData}>
+      <LazyMotion features={motionFeatures}>
         <AppRoutes />
-      </BrowserRouter>
+      </LazyMotion>
     </ProgrammeProvider>
   );
 }
